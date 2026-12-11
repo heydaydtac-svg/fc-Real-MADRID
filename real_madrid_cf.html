@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Madrid CF Thailand | Hala Madrid y nada más</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Cinzel for Royal Feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Canvas Confetti for Hala Madrid Celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        madridNavy: '#001C58',
+                        madridDark: '#001138',
+                        madridGold: '#FEBE10',
+                        madridGoldLight: '#FFD54F',
+                        madridPurple: '#6A1B9A',
+                        madridGray: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        royal: ['Cinzel', 'serif'],
+                    },
+                    boxShadow: {
+                        'royal': '0 10px 30px -5px rgba(0, 28, 88, 0.15)',
+                        'gold': '0 4px 20px -2px rgba(254, 190, 16, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #001C58;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FEBE10;
+        }
+
+        /* Hero Stadium Background Pattern & Gradient */
+        .bernabeu-hero {
+            background: linear-gradient(135deg, rgba(0, 17, 56, 0.94) 0%, rgba(0, 28, 88, 0.85) 55%, rgba(15, 23, 42, 0.92) 100%),
+                        radial-gradient(circle at 80% 20%, rgba(254, 190, 16, 0.18), transparent 45%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle Architectural Stadium Lines */
+        .stadium-grid {
+            background-image: linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Gold Shimmer Animation */
+        @keyframes goldShimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        .text-gold-shimmer {
+            background: linear-gradient(90deg, #FEBE10 0%, #FFF3B0 50%, #FEBE10 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: goldShimmer 4s linear infinite;
+        }
+
+        /* Player Card Hover Effect */
+        .player-card {
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .player-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px -10px rgba(0, 28, 88, 0.22);
+        }
+        .player-card:hover .player-number {
+            color: #FEBE10;
+            transform: scale(1.08);
+        }
+
+        /* Trophy Glow */
+        .trophy-card:hover {
+            transform: translateY(-5px);
+            border-color: #FEBE10;
+        }
+    </style>
+</head>
+<body class="bg-madridGray text-slate-800 font-sans antialiased selection:bg-madridGold selection:text-madridNavy">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Club Crest & Name -->
+                <a href="#home" class="flex items-center space-x-3 group">
+                    <!-- Custom Royal Crown & Crest SVG -->
+                    <div class="w-11 h-11 rounded-full bg-madridNavy flex items-center justify-center border-2 border-madridGold shadow-md group-hover:scale-105 transition-transform">
+                        <svg class="w-7 h-7 text-madridGold" viewBox="0 0 64 64" fill="currentColor">
+                            <!-- Crown -->
+                            <path d="M16 20 L20 10 L27 16 L32 8 L37 16 L44 10 L48 20 Z" />
+                            <rect x="17" y="21" width="30" height="3" rx="1.5" />
+                            <!-- Circle Crest -->
+                            <circle cx="32" cy="41" r="15" fill="none" stroke="currentColor" stroke-width="3.5" />
+                            <!-- Diagonal Sash -->
+                            <path d="M21 31 L43 51" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" />
+                            <!-- MCF Monogram -->
+                            <text x="32" y="45" font-size="11" font-weight="bold" text-anchor="middle" fill="#FEBE10" font-family="serif">RM</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-1.5">
+                            <span class="font-royal font-extrabold text-xl tracking-wider text-madridNavy">REAL MADRID</span>
+                            <span class="text-xs font-bold px-1.5 py-0.5 rounded bg-madridGold/20 text-madridNavy border border-madridGold/50">15x UCL</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 font-medium tracking-wide">LOS BLANCOS THAILAND FAN CLUB</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                    <a href="#home" class="px-3.5 py-2 rounded-xl text-sm font-medium text-madridNavy hover:bg-madridNavy/5 hover:text-madridNavy transition">หน้าแรก</a>
+                    <a href="#matches" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-madridNavy/5 hover:text-madridNavy transition">ตารางแข่ง & ผลบอล</a>
+                    <a href="#squad" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-madridNavy/5 hover:text-madridNavy transition">รายชื่อนักเตะ</a>
+                    <a href="#trophies" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-madridNavy/5 hover:text-madridNavy transition">ตู้โชว์ถ้วยรางวัล</a>
+                    <a href="#fanzone" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-madridNavy/5 hover:text-madridNavy transition">โซนแฟนบอล</a>
+                </div>
+
+                <!-- Right Action & Mobile Menu Button -->
+                <div class="flex items-center space-x-3">
+                    <button onclick="triggerHalaMadrid(event)" class="hidden sm:inline-flex items-center space-x-2 bg-madridNavy hover:bg-madridDark text-white text-sm font-semibold px-4 py-2.5 rounded-full border border-madridGold/60 shadow-md hover:shadow-gold transition active:scale-95">
+                        <i class="fa-solid fa-crown text-madridGold"></i>
+                        <span>Hala Madrid!</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-madridNavy hover:bg-slate-100 focus:outline-none" aria-label="เปิดเมนู">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-5 space-y-1 shadow-lg">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-madridNavy bg-slate-50">หน้าแรก</a>
+            <a href="#matches" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">ตารางแข่ง & ผลบอล</a>
+            <a href="#squad" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">รายชื่อนักเตะ</a>
+            <a href="#trophies" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">ตู้โชว์ถ้วยรางวัล</a>
+            <a href="#fanzone" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">โซนแฟนบอล & โหวต</a>
+            <div class="pt-2">
+                <button onclick="triggerHalaMadrid(event)" class="w-full flex items-center justify-center space-x-2 bg-madridNavy text-white font-semibold py-3 rounded-xl border border-madridGold">
+                    <i class="fa-solid fa-crown text-madridGold"></i>
+                    <span>ตะโกนเชียร์ Hala Madrid!</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="bernabeu-hero stadium-grid pt-28 pb-16 md:pt-36 md:pb-24 text-white">
+        <!-- Decorative Glowing Orbs -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-madridGold/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-10 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Hero Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/10 border border-madridGold/40 backdrop-blur-sm">
+                        <span class="w-2 h-2 rounded-full bg-madridGold animate-ping"></span>
+                        <span class="text-xs sm:text-sm font-medium text-madridGold tracking-wider uppercase">Estadio Santiago Bernabéu • Madrid</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+                        <span class="block font-royal text-gold-shimmer tracking-wide mb-1">HALA MADRID</span>
+                        <span class="block text-white text-3xl sm:text-4xl lg:text-5xl font-bold">Y NADA MÁS</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-light leading-relaxed">
+                        ยินดีต้อนรับสู่บ้านของ <strong class="text-white font-semibold">ราชันชุดขาว เรอัล มาดริด</strong> สโมสรฟุตบอลที่ยิ่งใหญ่ที่สุดในประวัติศาสตร์ ติดตามโปรแกรมการแข่งขัน ขุมกำลังระดับกาลาคติกอส และร่วมส่งแรงใจเชียร์ไปพร้อมกับมาดริดิสต้าชาวไทย
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#matches" class="inline-flex items-center space-x-2 bg-madridGold hover:bg-madridGoldLight text-madridNavy font-bold px-7 py-3.5 rounded-full shadow-gold transition transform hover:-translate-y-0.5">
+                            <i class="fa-regular fa-calendar-check"></i>
+                            <span>ดูโปรแกรมการแข่งขัน</span>
+                        </a>
+                        <a href="#squad" class="inline-flex items-center space-x-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-medium px-7 py-3.5 rounded-full backdrop-blur-sm transition">
+                            <i class="fa-solid fa-users"></i>
+                            <span>ขุมกำลังชุดใหญ่</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Club Stats -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-madridGold font-royal">1902</p>
+                            <p class="text-xs text-slate-400">ปีที่ก่อตั้งสโมสร</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white font-royal">15</p>
+                            <p class="text-xs text-slate-400">แชมป์ยุโรป (UCL)</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-madridGold font-royal">36</p>
+                            <p class="text-xs text-slate-400">แชมป์ลาลีกา สเปน</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Card: Next Match Countdown -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+                        <!-- Top Gold Accent Bar -->
+                        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-madridGold via-yellow-200 to-madridGold"></div>
+
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3 py-1 rounded-full bg-madridGold text-madridNavy text-xs font-bold uppercase tracking-wider">
+                                แมตช์ถัดไป (Next Match)
+                            </span>
+                            <span class="text-xs text-slate-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-trophy text-madridGold"></i> La Liga • นัดที่ 17
+                            </span>
+                        </div>
+
+                        <!-- Teams VS -->
+                        <div class="flex items-center justify-between my-6 px-2">
+                            <!-- Home Team -->
+                            <div class="flex flex-col items-center text-center w-1/3">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-3 shadow-lg flex items-center justify-center mb-3">
+                                    <div class="w-full h-full rounded-full bg-madridNavy flex items-center justify-center border-2 border-madridGold">
+                                        <span class="font-royal font-bold text-madridGold text-lg">RMA</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-bold text-white text-sm sm:text-base">Real Madrid</h3>
+                                <span class="text-[11px] text-madridGold">เจ้าบ้าน</span>
+                            </div>
+
+                            <!-- VS & Kickoff Time -->
+                            <div class="flex flex-col items-center text-center w-1/3">
+                                <span class="text-xs text-slate-300 mb-1">วันอาทิตย์ที่ 14 ธ.ค.</span>
+                                <div class="px-4 py-1.5 rounded-xl bg-madridNavy/90 border border-madridGold/40 font-royal font-bold text-xl text-madridGold tracking-widest">
+                                    VS
+                                </div>
+                                <span class="text-xs font-semibold text-white mt-2 bg-white/10 px-2.5 py-0.5 rounded-md">03:00 น. (เวลาไทย)</span>
+                            </div>
+
+                            <!-- Away Team -->
+                            <div class="flex flex-col items-center text-center w-1/3">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-3 shadow-lg flex items-center justify-center mb-3">
+                                    <div class="w-full h-full rounded-full bg-red-700 flex items-center justify-center border-2 border-white">
+                                        <span class="font-royal font-bold text-white text-lg">SEV</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-bold text-white text-sm sm:text-base">Sevilla FC</h3>
+                                <span class="text-[11px] text-slate-400">ทีมเยือน</span>
+                            </div>
+                        </div>
+
+                        <!-- Live Countdown Timer -->
+                        <div class="bg-madridDark/80 rounded-2xl p-4 border border-white/10 mb-5">
+                            <p class="text-center text-xs text-slate-400 mb-3">นับถอยหลังสู่เวลาคิกออฟ ณ ซานติอาโก เบร์นาเบว</p>
+                            <div class="grid grid-cols-4 gap-2 text-center" id="countdown-timer">
+                                <div class="bg-white/5 rounded-xl py-2.5 border border-white/10">
+                                    <span id="cd-days" class="block text-2xl sm:text-3xl font-extrabold text-madridGold font-royal">02</span>
+                                    <span class="text-[11px] text-slate-300">วัน</span>
+                                </div>
+                                <div class="bg-white/5 rounded-xl py-2.5 border border-white/10">
+                                    <span id="cd-hours" class="block text-2xl sm:text-3xl font-extrabold text-white font-royal">17</span>
+                                    <span class="text-[11px] text-slate-300">ชั่วโมง</span>
+                                </div>
+                                <div class="bg-white/5 rounded-xl py-2.5 border border-white/10">
+                                    <span id="cd-minutes" class="block text-2xl sm:text-3xl font-extrabold text-white font-royal">35</span>
+                                    <span class="text-[11px] text-slate-300">นาที</span>
+                                </div>
+                                <div class="bg-white/5 rounded-xl py-2.5 border border-white/10">
+                                    <span id="cd-seconds" class="block text-2xl sm:text-3xl font-extrabold text-madridGold font-royal">48</span>
+                                    <span class="text-[11px] text-slate-300">วินาที</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs text-slate-300">
+                            <span><i class="fa-solid fa-location-dot text-madridGold mr-1"></i> Santiago Bernabéu</span>
+                            <a href="#matches" class="text-madridGold hover:underline font-medium">ดูตารางแข่งทั้งหมด <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FIXTURES & RESULTS SECTION ==================== -->
+    <section id="matches" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-madridGold bg-madridNavy px-3 py-1 rounded-full">Schedule & Results</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-madridNavy mt-3">ตารางการแข่งขันและผลการแข่งขัน</h2>
+                    <p class="text-slate-500 mt-2">อัปเดตผลการแข่งขันล่าสุดและโปรแกรมสำคัญของทัพราชันชุดขาว (เวลาประเทศไทย)</p>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="match-filters">
+                    <button data-filter="all" class="match-filter-btn active px-4 py-2 rounded-full text-sm font-semibold bg-madridNavy text-white shadow-sm transition">
+                        ทั้งหมด
+                    </button>
+                    <button data-filter="laliga" class="match-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                        ลาลีกา (La Liga)
+                    </button>
+                    <button data-filter="ucl" class="match-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                        ยูฟ่า แชมเปียนส์ลีก (UCL)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Matches List Grid -->
+            <div id="matches-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FIRST TEAM SQUAD SECTION ==================== -->
+    <section id="squad" class="py-16 md:py-24 bg-madridGray border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-madridNavy bg-madridGold/30 border border-madridGold px-3.5 py-1 rounded-full">First Team Squad</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-madridNavy mt-3">ขุมกำลังนักเตะชุดใหญ่</h2>
+                <p class="text-slate-500 mt-2">คลิกที่การ์ดนักเตะแต่ละคนเพื่อดูข้อมูลส่วนตัว สถิติสำคัญ และบทบาทในสนาม</p>
+
+                <!-- Position Filter Tabs -->
+                <div class="flex flex-wrap justify-center gap-2 mt-6" id="position-filters">
+                    <button data-pos="all" class="pos-filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-madridNavy text-white shadow-sm transition">ทั้งหมด</button>
+                    <button data-pos="GK" class="pos-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-madridNavy transition">ผู้รักษาประตู</button>
+                    <button data-pos="DEF" class="pos-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-madridNavy transition">กองหลัง</button>
+                    <button data-pos="MID" class="pos-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-madridNavy transition">กองกลาง</button>
+                    <button data-pos="FWD" class="pos-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-madridNavy transition">กองหน้า</button>
+                </div>
+            </div>
+
+            <!-- Squad Grid -->
+            <div id="squad-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TROPHY ROOM SECTION ==================== -->
+    <section id="trophies" class="py-16 md:py-24 bg-madridNavy text-white relative overflow-hidden">
+        <!-- Background Decorative Pattern -->
+        <div class="absolute inset-0 stadium-grid opacity-40 pointer-events-none"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-madridGold/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-madridNavy bg-madridGold px-3.5 py-1 rounded-full">Palmarés • Trophy Room</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3 font-royal tracking-wide">ตู้โชว์เกียรติยศระดับตำนาน</h2>
+                <p class="text-slate-300 mt-2">ความสำเร็จอันไร้เทียมทานของสโมสรที่ได้ชื่อว่า "ราชาแห่งยุโรป" และสโมสรยอดเยี่ยมแห่งศตวรรษที่ 20 โดย FIFA</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- UCL Trophy -->
+                <div class="trophy-card bg-white/5 backdrop-blur-md border border-white/15 rounded-3xl p-7 text-center transition-all duration-300">
+                    <div class="w-20 h-20 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-madridGold to-yellow-600 flex items-center justify-center shadow-gold">
+                        <i class="fa-solid fa-trophy text-3xl text-madridNavy"></i>
+                    </div>
+                    <div class="text-5xl font-extrabold font-royal text-madridGold mb-2">15</div>
+                    <h3 class="text-lg font-bold text-white">UEFA Champions League</h3>
+                    <p class="text-xs text-slate-400 mt-1">เจ้าแห่งยุโรปสูงสุดตลอดกาล (1956–2024)</p>
+                </div>
+
+                <!-- La Liga Trophy -->
+                <div class="trophy-card bg-white/5 backdrop-blur-md border border-white/15 rounded-3xl p-7 text-center transition-all duration-300">
+                    <div class="w-20 h-20 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-madridGold to-yellow-600 flex items-center justify-center shadow-gold">
+                        <i class="fa-solid fa-shield-halved text-3xl text-madridNavy"></i>
+                    </div>
+                    <div class="text-5xl font-extrabold font-royal text-madridGold mb-2">36</div>
+                    <h3 class="text-lg font-bold text-white">La Liga แชมป์ลีกสเปน</h3>
+                    <p class="text-xs text-slate-400 mt-1">ครองแชมป์ลีกสูงสุดของสเปนมากที่สุด</p>
+                </div>
+
+                <!-- Copa del Rey -->
+                <div class="trophy-card bg-white/5 backdrop-blur-md border border-white/15 rounded-3xl p-7 text-center transition-all duration-300">
+                    <div class="w-20 h-20 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-madridGold to-yellow-600 flex items-center justify-center shadow-gold">
+                        <i class="fa-solid fa-crown text-3xl text-madridNavy"></i>
+                    </div>
+                    <div class="text-5xl font-extrabold font-royal text-madridGold mb-2">20</div>
+                    <h3 class="text-lg font-bold text-white">Copa del Rey</h3>
+                    <p class="text-xs text-slate-400 mt-1">ถ้วยพระราชทานโกปา เดล เรย์</p>
+                </div>
+
+                <!-- FIFA Club World Cup -->
+                <div class="trophy-card bg-white/5 backdrop-blur-md border border-white/15 rounded-3xl p-7 text-center transition-all duration-300">
+                    <div class="w-20 h-20 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-madridGold to-yellow-600 flex items-center justify-center shadow-gold">
+                        <i class="fa-solid fa-globe text-3xl text-madridNavy"></i>
+                    </div>
+                    <div class="text-5xl font-extrabold font-royal text-madridGold mb-2">9</div>
+                    <h3 class="text-lg font-bold text-white">แชมป์สโมสรโลก</h3>
+                    <p class="text-xs text-slate-400 mt-1">FIFA Club World Cup & Intercontinental</p>
+                </div>
+            </div>
+
+            <!-- Extra Banner -->
+            <div class="mt-10 bg-white/5 border border-madridGold/30 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-full bg-madridGold/20 flex items-center justify-center text-madridGold shrink-0">
+                        <i class="fa-solid fa-star text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white">FIFA Club of the 20th Century</h4>
+                        <p class="text-xs text-slate-300">ได้รับเลือกให้เป็นสโมสรฟุตบอลที่ยิ่งใหญ่ที่สุดแห่งศตวรรษที่ 20 อย่างเป็นทางการ</p>
+                    </div>
+                </div>
+                <span class="text-xs font-semibold text-madridGold border border-madridGold/50 px-3 py-1.5 rounded-full whitespace-nowrap">
+                    รวมถ้วยรางวัลเมเจอร์กว่า 100+ รายการ
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE FAN ZONE SECTION ==================== -->
+    <section id="fanzone" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-madridGold bg-madridNavy px-3.5 py-1 rounded-full">Madridista Fan Zone</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-madridNavy mt-3">โซนแฟนคลับอินเทอร์แอคทีฟ</h2>
+                <p class="text-slate-500 mt-2">ร่วมโหวตผู้เล่นยอดเยี่ยมประจำสัปดาห์ และส่งเสียงเชียร์ให้ดังก้องไปถึงมาดริด!</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Left: Man of the Match Live Poll -->
+                <div class="lg:col-span-7 bg-madridGray border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-royal">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-xl font-bold text-madridNavy flex items-center gap-2">
+                                <i class="fa-solid fa-square-poll-vertical text-madridGold text-2xl"></i>
+                                โหวต Man of the Match ประจำสัปดาห์
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-1">เลือกนักเตะที่โชว์ฟอร์มได้โดดเด่นที่สุดในแมตช์ล่าสุด</p>
+                        </div>
+                        <span id="total-votes-badge" class="text-xs font-bold bg-madridNavy text-white px-3 py-1.5 rounded-full">
+                            รวม 1,248 โหวต
+                        </span>
+                    </div>
+
+                    <div id="poll-options" class="space-y-4">
+                        <!-- Poll items populated via JS -->
+                    </div>
+
+                    <p id="poll-feedback" class="text-xs text-emerald-600 font-medium mt-4 hidden">
+                        <i class="fa-solid fa-circle-check mr-1"></i> ขอบคุณสำหรับคะแนนโหวต! คุณสามารถเปลี่ยนตัวเลือกได้ตลอดเวลา
+                    </p>
+                </div>
+
+                <!-- Right: Hala Madrid Cheer Counter & Celebration -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-madridNavy to-madridDark text-white rounded-3xl p-6 sm:p-8 shadow-royal flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -bottom-10 -right-10 w-44 h-44 bg-madridGold/15 rounded-full blur-2xl pointer-events-none"></div>
+
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-madridGold text-xs font-semibold mb-4">
+                            <i class="fa-solid fa-fire mr-1"></i> ส่งพลังใจมาดริดิสต้า
+                        </span>
+                        <h3 class="text-2xl font-bold font-royal text-white mb-2">ส่งเสียงเชียร์ "HALA MADRID!"</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            กดปุ่มด้านล่างเพื่อร่วมส่งเสียงเชียร์และโปรยเหรียญทองฉลองความยิ่งใหญ่ให้กับทัพราชันชุดขาว
+                        </p>
+                    </div>
+
+                    <div class="my-8 text-center bg-white/5 border border-white/10 rounded-2xl p-5">
+                        <p class="text-xs text-slate-400 uppercase tracking-wider mb-1">จำนวนเสียงเชียร์จากแฟนชาวไทย</p>
+                        <div id="cheer-counter" class="text-4xl sm:text-5xl font-extrabold font-royal text-madridGold">
+                            15,902
+                        </div>
+                        <p class="text-xs text-slate-300 mt-1">ครั้ง • ¡Hasta el final, vamos Real!</p>
+                    </div>
+
+                    <button id="hala-cheer-btn" onclick="triggerHalaMadrid(event)" class="w-full py-4 px-6 rounded-2xl bg-madridGold hover:bg-madridGoldLight text-madridNavy font-extrabold text-lg shadow-gold transition transform active:scale-95 flex items-center justify-center space-x-3">
+                        <i class="fa-solid fa-crown text-xl"></i>
+                        <span>กดเชียร์ HALA MADRID!</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-madridDark text-slate-300 border-t border-white/10 pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 pb-8 border-b border-white/10">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-madridNavy border border-madridGold flex items-center justify-center text-madridGold font-royal font-bold">
+                        RM
+                    </div>
+                    <div>
+                        <span class="font-royal font-bold text-white text-lg">REAL MADRID CF THAILAND</span>
+                        <p class="text-xs text-slate-400">เว็บไซต์แฟนคลับเพื่อคนรักราชันชุดขาว • Hala Madrid y nada más</p>
+                    </div>
+                </div>
+
+                <div class="flex space-x-4">
+                    <a href="#home" class="w-10 h-10 rounded-full bg-white/5 hover:bg-madridGold hover:text-madridNavy flex items-center justify-center transition" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#home" class="w-10 h-10 rounded-full bg-white/5 hover:bg-madridGold hover:text-madridNavy flex items-center justify-center transition" aria-label="X Twitter">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+                    <a href="#home" class="w-10 h-10 rounded-full bg-white/5 hover:bg-madridGold hover:text-madridNavy flex items-center justify-center transition" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#home" class="w-10 h-10 rounded-full bg-white/5 hover:bg-madridGold hover:text-madridNavy flex items-center justify-center transition" aria-label="YouTube">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+                <p>© 2026 Real Madrid Thailand Fan Community. สร้างขึ้นเพื่อความบันเทิงและแฟนคลับสโมสร</p>
+                <p class="text-madridGold/80 font-medium">¡Hala Madrid y nada más!</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== PLAYER PROFILE MODAL ==================== -->
+    <div id="player-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-madridDark/75 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 transform transition-all scale-95" id="player-modal-content">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-madridNavy to-madridDark p-6 text-white relative">
+                <button onclick="closePlayerModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition" aria-label="ปิดหน้าต่าง">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="flex items-center space-x-4">
+                    <div id="modal-player-number" class="w-16 h-16 rounded-2xl bg-madridGold text-madridNavy font-royal font-extrabold text-3xl flex items-center justify-center shadow-gold">
+                        5
+                    </div>
+                    <div>
+                        <span id="modal-player-pos" class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-white/15 text-madridGold">กองกลาง (MID)</span>
+                        <h3 id="modal-player-name" class="text-2xl font-bold mt-1">Jude Bellingham</h3>
+                        <p id="modal-player-nation" class="text-xs text-slate-300 mt-0.5">สัญชาติ: อังกฤษ 🏴󠁧󠁢󠁥󠁮󠁧󠁿</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 space-y-5">
+                <div>
+                    <h4 class="text-xs font-bold uppercase text-slate-400 tracking-wider mb-1.5">ข้อมูลและสไตล์การเล่น</h4>
+                    <p id="modal-player-bio" class="text-sm text-slate-600 leading-relaxed">
+                        รายละเอียดนักเตะ...
+                    </p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-3 gap-3 bg-madridGray p-4 rounded-2xl border border-slate-200/80 text-center">
+                    <div>
+                        <span id="modal-stat-1-val" class="block text-xl font-extrabold text-madridNavy">24</span>
+                        <span id="modal-stat-1-label" class="text-[11px] text-slate-500">ลงสนาม</span>
+                    </div>
+                    <div class="border-x border-slate-200">
+                        <span id="modal-stat-2-val" class="block text-xl font-extrabold text-madridNavy">14</span>
+                        <span id="modal-stat-2-label" class="text-[11px] text-slate-500">ประตู</span>
+                    </div>
+                    <div>
+                        <span id="modal-stat-3-val" class="block text-xl font-extrabold text-madridNavy">9</span>
+                        <span id="modal-stat-3-label" class="text-[11px] text-slate-500">แอสซิสต์</span>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="closePlayerModal()" class="px-6 py-2.5 rounded-xl bg-madridNavy hover:bg-madridDark text-white text-sm font-semibold transition">
+                        ปิดหน้าต่าง
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // -------------------- 1. DATA DEFINITIONS --------------------
+        const matchesData = [
+            {
+                id: 1,
+                competition: 'laliga',
+                compName: 'La Liga',
+                status: 'upcoming',
+                date: '14 ธ.ค. 2026 • 03:00 น.',
+                home: 'Real Madrid',
+                homeCode: 'RMA',
+                away: 'Sevilla FC',
+                awayCode: 'SEV',
+                score: 'VS',
+                venue: 'Santiago Bernabéu'
+            },
+            {
+                id: 2,
+                competition: 'ucl',
+                compName: 'UEFA Champions League',
+                status: 'completed',
+                date: '10 ธ.ค. 2026 • จบการแข่งขัน',
+                home: 'Real Madrid',
+                homeCode: 'RMA',
+                away: 'AC Milan',
+                awayCode: 'ACM',
+                score: '3 - 1',
+                resultTag: 'ชนะ (W)',
+                venue: 'Santiago Bernabéu'
+            },
+            {
+                id: 3,
+                competition: 'laliga',
+                compName: 'La Liga',
+                status: 'completed',
+                date: '06 ธ.ค. 2026 • จบการแข่งขัน',
+                home: 'Athletic Bilbao',
+                homeCode: 'ATH',
+                away: 'Real Madrid',
+                awayCode: 'RMA',
+                score: '1 - 2',
+                resultTag: 'ชนะ (W)',
+                venue: 'San Mamés'
+            },
+            {
+                id: 4,
+                competition: 'ucl',
+                compName: 'UEFA Champions League',
+                status: 'upcoming',
+                date: '21 ม.ค. 2027 • 03:00 น.',
+                home: 'Real Madrid',
+                homeCode: 'RMA',
+                away: 'RB Salzburg',
+                awayCode: 'SAL',
+                score: 'VS',
+                venue: 'Santiago Bernabéu'
+            },
+            {
+                id: 5,
+                competition: 'laliga',
+                compName: 'La Liga (El Clásico)',
+                status: 'upcoming',
+                date: '25 ม.ค. 2027 • 03:00 น.',
+                home: 'Real Madrid',
+                homeCode: 'RMA',
+                away: 'FC Barcelona',
+                awayCode: 'BAR',
+                score: 'VS',
+                venue: 'Santiago Bernabéu'
+            },
+            {
+                id: 6,
+                competition: 'laliga',
+                compName: 'La Liga',
+                status: 'completed',
+                date: '01 ธ.ค. 2026 • จบการแข่งขัน',
+                home: 'Real Madrid',
+                homeCode: 'RMA',
+                away: 'Getafe CF',
+                awayCode: 'GET',
+                score: '2 - 0',
+                resultTag: 'ชนะ (W)',
+                venue: 'Santiago Bernabéu'
+            }
+        ];
+
+        const squadData = [
+            {
+                number: 1,
+                name: 'Thibaut Courtois',
+                thaiName: 'ติโบต์ กูร์ตัวส์',
+                pos: 'GK',
+                posLabel: 'ผู้รักษาประตู',
+                nation: 'เบลเยียม 🇧🇪',
+                age: 34,
+                bio: 'นายทวารระดับโลกเจ้าของความสูง 200 ซม. ผู้เซฟประตูสำคัญพาเรอัล มาดริด คว้าแชมป์ยุโรปได้อย่างยิ่งใหญ่',
+                stats: [
+                    { label: 'ลงสนาม', val: '21' },
+                    { label: 'คลีนชีต', val: '11' },
+                    { label: 'เซฟสำคัญ', val: '68' }
+                ]
+            },
+            {
+                number: 2,
+                name: 'Dani Carvajal',
+                thaiName: 'ดานี่ การ์บาฆาล',
+                pos: 'DEF',
+                posLabel: 'กองหลัง',
+                nation: 'สเปน 🇪🇸',
+                age: 34,
+                bio: 'กัปตันทีมและลูกหม้อแท้ๆ ของสโมสร แบ็กขวาจอมทุ่มเทที่คว้าแชมป์ยูฟ่า แชมเปียนส์ลีก มาแล้วถึง 6 สมัย',
+                stats: [
+                    { label: 'ลงสนาม', val: '19' },
+                    { label: 'ประตู', val: '2' },
+                    { label: 'แอสซิสต์', val: '5' }
+                ]
+            },
+            {
+                number: 22,
+                name: 'Antonio Rüdiger',
+                thaiName: 'อันโตนิโอ รูดิเกอร์',
+                pos: 'DEF',
+                posLabel: 'กองหลัง',
+                nation: 'เยอรมนี 🇩🇪',
+                age: 33,
+                bio: 'ปราการหลังจอมแกร่งที่เปี่ยมด้วยแพสชัน ความเร็ว และการเข้าปะทะที่ดุดัน เป็นหัวใจสำคัญในแนวรับราชันชุดขาว',
+                stats: [
+                    { label: 'ลงสนาม', val: '23' },
+                    { label: 'ประตู', val: '3' },
+                    { label: 'เคลียร์บอล', val: '94' }
+                ]
+            },
+            {
+                number: 5,
+                name: 'Jude Bellingham',
+                thaiName: 'จู๊ด เบลลิงแฮม',
+                pos: 'MID',
+                posLabel: 'กองกลาง',
+                nation: 'อังกฤษ 🏴󠁧󠁢󠁥󠁮󠁧󠁿',
+                age: 23,
+                bio: 'กองกลางครบเครื่องผู้สืบทอดหมายเลข 5 ของซีเนดีน ซีดาน โดดเด่นทั้งการทำประตู การจ่ายบอล และความเป็นผู้นำเกินวัย',
+                stats: [
+                    { label: 'ลงสนาม', val: '22' },
+                    { label: 'ประตู', val: '12' },
+                    { label: 'แอสซิสต์', val: '9' }
+                ]
+            },
+            {
+                number: 8,
+                name: 'Federico Valverde',
+                thaiName: 'เฟเดริโก้ บัลเบร์เด้',
+                pos: 'MID',
+                posLabel: 'กองกลาง',
+                nation: 'อุรุกวัย 🇺🇾',
+                age: 28,
+                bio: 'มิดฟิลด์พลังม้าเจ้าของฉายา "El Halcón" วิ่งไม่มีหมดตลอด 90 นาที พร้อมลูกยิงไกลอันทรงพลังที่เป็นเครื่องหมายการค้า',
+                stats: [
+                    { label: 'ลงสนาม', val: '24' },
+                    { label: 'ประตู', val: '7' },
+                    { label: 'แอสซิสต์', val: '6' }
+                ]
+            },
+            {
+                number: 7,
+                name: 'Vinícius Júnior',
+                thaiName: 'วินิซิอุส จูเนียร์',
+                pos: 'FWD',
+                posLabel: 'กองหน้า',
+                nation: 'บราซิล 🇧🇷',
+                age: 26,
+                bio: 'ปีกซ้ายซูเปอร์สตาร์เจ้าของเบอร์ 7 ในตำนาน มีความเร็วจัดจ้าน ทักษะการเลี้ยงบอลที่หาตัวจับยาก และมักยิงประตูในเกมใหญ่เสมอ',
+                stats: [
+                    { label: 'ลงสนาม', val: '22' },
+                    { label: 'ประตู', val: '15' },
+                    { label: 'แอสซิสต์', val: '10' }
+                ]
+            },
+            {
+                number: 9,
+                name: 'Kylian Mbappé',
+                thaiName: 'คีลิยัน เอ็มบัปเป้',
+                pos: 'FWD',
+                posLabel: 'กองหน้า',
+                nation: 'ฝรั่งเศส 🇫🇷',
+                age: 27,
+                bio: 'ดาวยิงระดับโลกแห่งยุคกาลาคติกอสใหม่ โดดเด่นด้วยสปีดต้นอันเหลือเชื่อและการจบสกอร์ที่เฉียบคมทุกรูปแบบ',
+                stats: [
+                    { label: 'ลงสนาม', val: '23' },
+                    { label: 'ประตู', val: '18' },
+                    { label: 'แอสซิสต์', val: '6' }
+                ]
+            },
+            {
+                number: 11,
+                name: 'Rodrygo Goes',
+                thaiName: 'โรดรีโก้ โกเอส',
+                pos: 'FWD',
+                posLabel: 'กองหน้า',
+                nation: 'บราซิล 🇧🇷',
+                age: 25,
+                bio: 'แนวรุกจอมเทคนิคผู้เชี่ยวชาญเกมยุโรป สามารถเล่นได้ทุกตำแหน่งในแดนหน้าและสร้างสรรค์จังหวะมหัศจรรย์ได้ตลอดเวลา',
+                stats: [
+                    { label: 'ลงสนาม', val: '20' },
+                    { label: 'ประตู', val: '9' },
+                    { label: 'แอสซิสต์', val: '7' }
+                ]
+            }
+        ];
+
+        // Poll Initial Data
+        let pollCandidates = [
+            { id: 'vini', name: 'Vinícius Júnior (#7)', role: '1 ประตู 1 แอสซิสต์', votes: 465 },
+            { id: 'mbappe', name: 'Kylian Mbappé (#9)', role: 'ยิง 2 ประตูสุดคม', votes: 412 },
+            { id: 'bellingham', name: 'Jude Bellingham (#5)', role: 'คุมจังหวะเกม & จ่ายคีย์พาส', votes: 256 },
+            { id: 'valverde', name: 'Federico Valverde (#8)', role: 'ยิงไกลสุดสวย & วิ่งทั่วสนาม', votes: 115 }
+        ];
+        let userVotedId = null;
+        let cheerCount = 15902;
+
+        // -------------------- 2. RENDER MATCHES --------------------
+        function renderMatches(filter = 'all') {
+            const container = document.getElementById('matches-container');
+            const filtered = filter === 'all'
+                ? matchesData
+                : matchesData.filter(m => m.competition === filter);
+
+            container.innerHTML = filtered.map(match => {
+                const isCompleted = match.status === 'completed';
+                const badgeClass = match.competition === 'ucl'
+                    ? 'bg-madridNavy text-madridGold'
+                    : 'bg-slate-100 text-madridNavy';
+
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm hover:shadow-royal transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-bold px-3 py-1 rounded-full ${badgeClass}">
+                                    ${match.compName}
+                                </span>
+                                ${isCompleted
+                                    ? `<span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">${match.resultTag}</span>`
+                                    : `<span class="text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">โปรแกรมถัดไป</span>`
+                                }
+                            </div>
+
+                            <p class="text-xs text-slate-500 mb-4 flex items-center gap-1.5">
+                                <i class="fa-regular fa-clock text-madridGold"></i> ${match.date}
+                            </p>
+
+                            <div class="flex items-center justify-between py-3 px-2 bg-madridGray rounded-xl">
+                                <div class="flex items-center space-x-2.5 w-2/5">
+                                    <div class="w-9 h-9 rounded-full ${match.homeCode === 'RMA' ? 'bg-madridNavy text-madridGold border border-madridGold' : 'bg-slate-700 text-white'} flex items-center justify-center font-royal font-bold text-xs shrink-0">
+                                        ${match.homeCode}
+                                    </div>
+                                    <span class="font-bold text-sm text-slate-800 truncate">${match.home}</span>
+                                </div>
+
+                                <div class="px-3 py-1 rounded-lg ${isCompleted ? 'bg-madridNavy text-white' : 'bg-white text-madridNavy border border-slate-200'} font-royal font-extrabold text-sm">
+                                    ${match.score}
+                                </div>
+
+                                <div class="flex items-center justify-end space-x-2.5 w-2/5 text-right">
+                                    <span class="font-bold text-sm text-slate-800 truncate">${match.away}</span>
+                                    <div class="w-9 h-9 rounded-full ${match.awayCode === 'RMA' ? 'bg-madridNavy text-madridGold border border-madridGold' : 'bg-slate-700 text-white'} flex items-center justify-center font-royal font-bold text-xs shrink-0">
+                                        ${match.awayCode}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+                            <span><i class="fa-solid fa-stadium mr-1 text-madridNavy"></i> ${match.venue}</span>
+                            <span class="text-madridNavy font-medium">${isCompleted ? 'ดูไฮไลท์' : 'เตรียมเชียร์'}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Match Filter Listeners
+        document.querySelectorAll('.match-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.match-filter-btn').forEach(b => {
+                    b.classList.remove('bg-madridNavy', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-slate-100', 'text-slate-600');
+                });
+                btn.classList.remove('bg-slate-100', 'text-slate-600');
+                btn.classList.add('bg-madridNavy', 'text-white', 'shadow-sm');
+                renderMatches(btn.dataset.filter);
+            });
+        });
+
+        // -------------------- 3. RENDER SQUAD --------------------
+        function renderSquad(posFilter = 'all') {
+            const container = document.getElementById('squad-container');
+            const filtered = posFilter === 'all'
+                ? squadData
+                : squadData.filter(p => p.pos === posFilter);
+
+            container.innerHTML = filtered.map(player => `
+                <div onclick="openPlayerModal(${player.number})" class="player-card cursor-pointer bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm flex flex-col justify-between group">
+                    <!-- Top Card Visual -->
+                    <div class="bg-gradient-to-br from-madridNavy via-madridNavy to-madridDark p-6 text-white relative overflow-hidden">
+                        <div class="flex justify-between items-start relative z-10">
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-white/10 text-madridGold border border-madridGold/30">
+                                ${player.posLabel}
+                            </span>
+                            <span class="player-number font-royal font-extrabold text-4xl text-white/90 transition-all duration-300">
+                                #${player.number}
+                            </span>
+                        </div>
+
+                        <!-- Stylized Jersey Silhouette -->
+                        <div class="my-5 flex justify-center relative z-10">
+                            <div class="w-24 h-24 rounded-full bg-white/10 border-2 border-madridGold/50 flex flex-col items-center justify-center backdrop-blur-sm group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-shirt text-3xl text-white mb-1"></i>
+                                <span class="font-royal font-bold text-xs text-madridGold">${player.number}</span>
+                            </div>
+                        </div>
+
+                        <div class="relative z-10">
+                            <h3 class="text-lg font-bold text-white group-hover:text-madridGold transition">${player.name}</h3>
+                            <p class="text-xs text-slate-300">${player.thaiName} • ${player.nation}</p>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Quick Stats -->
+                    <div class="p-4 bg-white">
+                        <div class="grid grid-cols-3 gap-2 text-center mb-3">
+                            ${player.stats.map(st => `
+                                <div class="bg-madridGray rounded-xl py-2">
+                                    <span class="block text-sm font-extrabold text-madridNavy">${st.val}</span>
+                                    <span class="text-[10px] text-slate-500">${st.label}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <button class="w-full py-2 rounded-xl bg-slate-100 group-hover:bg-madridGold text-madridNavy font-semibold text-xs transition flex items-center justify-center gap-1.5">
+                            <span>ดูโปรไฟล์นักเตะ</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Position Filter Listeners
+        document.querySelectorAll('.pos-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.pos-filter-btn').forEach(b => {
+                    b.classList.remove('bg-madridNavy', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-white', 'text-slate-600');
+                });
+                btn.classList.remove('bg-white', 'text-slate-600');
+                btn.classList.add('bg-madridNavy', 'text-white', 'shadow-sm');
+                renderSquad(btn.dataset.pos);
+            });
+        });
+
+        // -------------------- 4. PLAYER MODAL --------------------
+        function openPlayerModal(playerNumber) {
+            const player = squadData.find(p => p.number === playerNumber);
+            if (!player) return;
+
+            document.getElementById('modal-player-number').textContent = player.number;
+            document.getElementById('modal-player-pos').textContent = `${player.posLabel} (${player.pos})`;
+            document.getElementById('modal-player-name').textContent = `${player.name} (${player.thaiName})`;
+            document.getElementById('modal-player-nation').textContent = `สัญชาติ: ${player.nation} • อายุ ${player.age} ปี`;
+            document.getElementById('modal-player-bio').textContent = player.bio;
+
+            document.getElementById('modal-stat-1-val').textContent = player.stats[0].val;
+            document.getElementById('modal-stat-1-label').textContent = player.stats[0].label;
+            document.getElementById('modal-stat-2-val').textContent = player.stats[1].val;
+            document.getElementById('modal-stat-2-label').textContent = player.stats[1].label;
+            document.getElementById('modal-stat-3-val').textContent = player.stats[2].val;
+            document.getElementById('modal-stat-3-label').textContent = player.stats[2].label;
+
+            const modal = document.getElementById('player-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePlayerModal() {
+            const modal = document.getElementById('player-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modal on outside click
+        document.getElementById('player-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'player-modal') closePlayerModal();
+        });
+
+        // -------------------- 5. FAN ZONE POLL & CHEER --------------------
+        function renderPoll() {
+            const container = document.getElementById('poll-options');
+            const totalVotes = pollCandidates.reduce((sum, item) => sum + item.votes, 0);
+            document.getElementById('total-votes-badge').textContent = `รวม ${totalVotes.toLocaleString()} โหวต`;
+
+            container.innerHTML = pollCandidates.map(item => {
+                const percent = totalVotes > 0 ? Math.round((item.votes / totalVotes) * 100) : 0;
+                const isSelected = userVotedId === item.id;
+
+                return `
+                    <div onclick="votePlayer('${item.id}')" class="cursor-pointer bg-white rounded-2xl p-4 border-2 ${isSelected ? 'border-madridGold shadow-md' : 'border-slate-200/80 hover:border-madridNavy/40'} transition-all">
+                        <div class="flex justify-between items-center mb-2">
+                            <div>
+                                <span class="font-bold text-sm text-madridNavy flex items-center gap-2">
+                                    ${item.name}
+                                    ${isSelected ? '<span class="text-[11px] bg-madridGold text-madridNavy px-2 py-0.5 rounded-full font-bold">โหวตของคุณ</span>' : ''}
+                                </span>
+                                <span class="text-xs text-slate-500">${item.role}</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="font-extrabold text-madridNavy text-base">${percent}%</span>
+                                <span class="block text-[11px] text-slate-400">${item.votes.toLocaleString()} โหวต</span>
+                            </div>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full ${isSelected ? 'bg-madridGold' : 'bg-madridNavy'} rounded-full transition-all duration-500" style="width: ${percent}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function votePlayer(id) {
+            if (userVotedId === id) return;
+
+            if (userVotedId) {
+                const prev = pollCandidates.find(c => c.id === userVotedId);
+                if (prev) prev.votes--;
+            }
+
+            const chosen = pollCandidates.find(c => c.id === id);
+            if (chosen) {
+                chosen.votes++;
+                userVotedId = id;
+            }
+
+            document.getElementById('poll-feedback').classList.remove('hidden');
+            renderPoll();
+        }
+
+        // Hala Madrid Cheer Celebration
+        function triggerHalaMadrid(event) {
+            cheerCount++;
+            document.getElementById('cheer-counter').textContent = cheerCount.toLocaleString();
+
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 65,
+                    spread: 70,
+                    origin: { y: 0.65 },
+                    colors: ['#FEBE10', '#FFFFFF', '#001C58', '#FFD54F']
+                });
+            }
+        }
+
+        // -------------------- 6. NEXT MATCH COUNTDOWN --------------------
+        function startCountdown() {
+            // Target: 2 days, 17 hours, 35 mins from page load for lively demo
+            const targetTime = new Date().getTime() + (2 * 24 * 60 * 60 * 1000) + (17 * 60 * 60 * 1000) + (35 * 60 * 1000);
+
+            function update() {
+                const now = new Date().getTime();
+                const diff = Math.max(0, targetTime - now);
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+            }
+
+            update();
+            setInterval(update, 1000);
+        }
+
+        // -------------------- 7. MOBILE MENU TOGGLE --------------------
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // -------------------- 8. INITIALIZE ON LOAD --------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMatches('all');
+            renderSquad('all');
+            renderPoll();
+            startCountdown();
+        });
+    </script>
+</body>
+</html>
